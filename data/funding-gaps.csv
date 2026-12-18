@@ -1,0 +1,24 @@
+fiscal_year,gap_in_year,start_date,end_date,full_days,budget_authority_expired,funding_resumed,widespread_shutdown,scope,note
+1977,1,1976-10-01,1976-10-10,10,1976-09-30,1976-10-11,false,Not widespread,
+1978,1,1977-10-01,1977-10-12,12,1977-09-30,1977-10-13,false,Not widespread,"Limited to activities funded in the Labor and Health, Education, and Welfare appropriations act"
+1978,2,1977-11-01,1977-11-08,8,1977-10-31,1977-11-09,false,Not widespread,"Limited to activities funded in the Labor and Health, Education, and Welfare appropriations act"
+1978,3,1977-12-01,1977-12-08,8,1977-11-30,1977-12-09,false,Not widespread,"Limited to activities funded in the Labor and Health, Education, and Welfare appropriations act"
+1979,1,1978-10-01,1978-10-17,17,1978-09-30,1978-10-18,false,Not widespread,
+1980,1,1979-10-01,1979-10-11,11,1979-09-30,1979-10-12,false,Not widespread,
+1982,1,1981-11-21,1981-11-22,2,1981-11-20,1981-11-23,false,Not widespread,
+1983,1,1982-10-01,1982-10-01,1,1982-09-30,1982-10-02,false,Not widespread,
+1983,2,1982-12-18,1982-12-20,3,1982-12-17,1982-12-21,false,Not widespread,
+1984,1,1983-11-11,1983-11-13,3,1983-11-10,1983-11-14,false,Not widespread,8 of 13 regular appropriations acts had been enacted
+1985,1,1984-10-01,1984-10-02,2,1984-09-30,1984-10-03,false,Not widespread,
+1985,2,1984-10-04,1984-10-04,1,1984-10-03,1984-10-05,false,Not widespread,
+1987,1,1986-10-17,1986-10-17,1,1986-10-16,1986-10-18,false,Not widespread,
+1988,1,1987-12-19,1987-12-19,1,1987-12-18,1987-12-20,false,Not widespread,
+1991,1,1990-10-06,1990-10-08,3,1990-10-05,1990-10-09,false,Not widespread,
+1996,1,1995-11-14,1995-11-18,5,1995-11-13,1995-11-19,true,Widespread shutdown,
+1996,2,1995-12-16,1996-01-05,21,1995-12-15,1996-01-06,true,Widespread shutdown,
+2014,1,2013-10-01,2013-10-16,16,2013-09-30,2013-10-17,true,Widespread shutdown,None of the 12 regular appropriations bills had been enacted
+2018,1,2018-01-20,2018-01-21,2,2018-01-19,2018-01-22,true,Widespread shutdown,All of the regular appropriations bills were affected
+2019,1,2018-12-22,2019-01-24,34,2018-12-21,2019-01-25,true,Widespread shutdown,Activities funded in 7 regular appropriations bills shut down
+2026,1,2025-10-01,2025-11-11,42,2025-09-30,2025-11-12,true,Widespread shutdown,None of the 12 regular appropriations bills had been enacted
+2026,2,2026-01-31,2026-02-02,3,2026-01-30,2026-02-03,true,Widespread shutdown,Activities funded in 6 regular appropriations bills
+2026,3,2026-02-14,2026-04-29,75,2026-02-13,2026-04-30,false,Not widespread,Only the Department of Homeland Security appropriations act

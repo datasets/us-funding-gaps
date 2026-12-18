@@ -1,0 +1,150 @@
+{
+  "name": "us-funding-gaps",
+  "title": "US Government Funding Gaps and Shutdowns since 1976",
+  "description": "The three longest US funding gaps since 1976 all came in the last eight years: 75 days in 2026 (Homeland Security only), 42 days in 2025, the longest widespread shutdown, and 34 days in 2018-19. Every lapse in federal appropriations since fiscal 1977, with start and end dates, length in full days and whether it caused a widespread shutdown, from the Congressional Research Service.",
+  "status": "enriched",
+  "version": "2026.12.0",
+  "keywords": [
+    "US government shutdowns list",
+    "federal funding gaps since 1976",
+    "longest government shutdown",
+    "shutdown length days",
+    "2025 government shutdown 42 days",
+    "2026 DHS funding lapse",
+    "appropriations lapse history",
+    "CRS RS20348",
+    "continuing resolution lapse",
+    "federal shutdown history",
+    "government shutdown by year",
+    "funding gap dates"
+  ],
+  "licenses": [
+    {
+      "name": "US-PD",
+      "title": "Public domain in the United States: a work of the Congressional Research Service (17 U.S.C. 105)",
+      "path": "https://www.law.cornell.edu/uscode/text/17/105"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Congressional Research Service, Federal Funding Gaps: A Brief Overview (RS20348), updated 26 May 2026, Table 1, via EveryCRSReport.com",
+      "path": "https://www.everycrsreport.com/reports/RS20348.html"
+    },
+    {
+      "title": "CRS report page on congress.gov",
+      "path": "https://www.congress.gov/crs-product/RS20348"
+    }
+  ],
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2026-12-19"
+  },
+  "resources": [
+    {
+      "path": "data/funding-gaps.csv",
+      "name": "funding-gaps",
+      "title": "Federal funding gaps since fiscal 1977, one row per gap",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "fiscal_year",
+            "type": "integer",
+            "description": "Federal fiscal year in which the gap fell (October to September)."
+          },
+          {
+            "name": "gap_in_year",
+            "type": "integer",
+            "description": "1 for the first gap in that fiscal year, 2 for the second, and so on."
+          },
+          {
+            "name": "start_date",
+            "type": "date",
+            "description": "First full day without budget authority (the day after it expired)."
+          },
+          {
+            "name": "end_date",
+            "type": "date",
+            "description": "Last full day of the gap (the day before funding resumed)."
+          },
+          {
+            "name": "full_days",
+            "type": "integer",
+            "description": "Length of the gap in full days, as CRS counts it."
+          },
+          {
+            "name": "budget_authority_expired",
+            "type": "date",
+            "description": "Last day on which budget authority was available (CRS's 'final date of budget authority')."
+          },
+          {
+            "name": "funding_resumed",
+            "type": "date",
+            "description": "Date the gap ended with the enactment of funding (CRS's 'date gap terminated')."
+          },
+          {
+            "name": "widespread_shutdown",
+            "type": "boolean",
+            "description": "True for the seven gaps CRS says 'resulted in widespread cessation of non-excepted activities and furlough of associated personnel in multiple departments' (two in FY1996, FY2014, FY2018, FY2019, the first two in FY2026)."
+          },
+          {
+            "name": "scope",
+            "type": "string",
+            "description": "Widespread shutdown or not widespread, as in widespread_shutdown (labels made here).",
+            "constraints": {
+              "enum": [
+                "Widespread shutdown",
+                "Not widespread"
+              ]
+            }
+          },
+          {
+            "name": "note",
+            "type": "string",
+            "description": "Scope of the gap where the CRS report states it (which appropriations acts were affected)."
+          }
+        ],
+        "primaryKey": [
+          "fiscal_year",
+          "gap_in_year"
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "gap-lengths",
+      "title": "The three longest US funding gaps since 1976 all came in the last eight years",
+      "description": "Length in full days of each lapse in federal appropriations since fiscal 1977, by the date it began. 75 days from February to April 2026 (Homeland Security only), 42 days from October to November 2025 and 34 days from December 2018 to January 2019. Before 1995 gaps were short and rarely shut much down.",
+      "resourceName": "funding-gaps",
+      "specType": "plot",
+      "spec": {
+        "height": 560,
+        "marginLeft": 85,
+        "x": {
+          "grid": true,
+          "label": "Full days without appropriations"
+        },
+        "y": {
+          "label": null
+        },
+        "color": {
+          "legend": true,
+          "range": [
+            "#9ca3af",
+            "#111827"
+          ]
+        },
+        "marks": [
+          {
+            "type": "barX",
+            "x": "full_days",
+            "y": "start_date",
+            "fill": "scope"
+          }
+        ]
+      }
+    }
+  ]
+}
