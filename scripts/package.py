@@ -1,7 +1,8 @@
 """Write datapackage.json (metadata only; data comes from scripts/build.py)."""
-import json, pathlib
+import csv, json, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+BEGAN = [r["began"] for r in csv.DictReader(open(ROOT / "data" / "funding-gaps.csv"))]  # chronological
 F = lambda name, type_, desc, **kw: {"name": name, "type": type_, "description": desc, **kw}
 pkg = {
     "name": "us-funding-gaps",
@@ -35,6 +36,7 @@ pkg = {
             F("funding_resumed", "date", "Date the gap ended with the enactment of funding (CRS's 'date gap terminated')."),
             F("widespread_shutdown", "boolean", "True for the seven gaps CRS says 'resulted in widespread cessation of non-excepted activities and furlough of associated personnel in multiple departments' (two in FY1996, FY2014, FY2018, FY2019, the first two in FY2026)."),
             F("scope", "string", "Widespread shutdown or not widespread, as in widespread_shutdown (labels made here).", constraints={"enum": ["Widespread shutdown", "Not widespread"]}),
+            F("began", "string", "Start date written out (for example 1 Oct 2025), used to label the chart."),
             F("note", "string", "Scope of the gap where the CRS report states it (which appropriations acts were affected)."),
         ], "primaryKey": ["fiscal_year", "gap_in_year"]},
     }],
@@ -45,11 +47,11 @@ pkg = {
         "resourceName": "funding-gaps",
         "specType": "plot",
         "spec": {
-            "height": 560, "marginLeft": 85,
+            "height": 560, "marginLeft": 90,
             "x": {"grid": True, "label": "Full days without appropriations"},
-            "y": {"label": None},
+            "y": {"label": None, "domain": BEGAN},
             "color": {"legend": True, "range": ["#9ca3af", "#111827"]},
-            "marks": [{"type": "barX", "x": "full_days", "y": "start_date", "fill": "scope"}],
+            "marks": [{"type": "barX", "x": "full_days", "y": "began", "fill": "scope"}],
         },
     }],
 }

@@ -57,6 +57,7 @@ def main():
             "full_days": days, "budget_authority_expired": last_day.isoformat(), "funding_resumed": resumed.isoformat(),
             "widespread_shutdown": "true" if (fy, n) in WIDESPREAD else "false",
             "scope": "Widespread shutdown" if (fy, n) in WIDESPREAD else "Not widespread",
+            "began": f"{start.day} {start.strftime('%b %Y')}",
             "note": NOTES.get((fy, n), ""),
         })
     assert len(rows) == 23, len(rows)

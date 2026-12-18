@@ -100,6 +100,11 @@
             }
           },
           {
+            "name": "began",
+            "type": "string",
+            "description": "Start date written out (for example 1 Oct 2025), used to label the chart."
+          },
+          {
             "name": "note",
             "type": "string",
             "description": "Scope of the gap where the CRS report states it (which appropriations acts were affected)."
@@ -121,13 +126,38 @@
       "specType": "plot",
       "spec": {
         "height": 560,
-        "marginLeft": 85,
+        "marginLeft": 90,
         "x": {
           "grid": true,
           "label": "Full days without appropriations"
         },
         "y": {
-          "label": null
+          "label": null,
+          "domain": [
+            "1 Oct 1976",
+            "1 Oct 1977",
+            "1 Nov 1977",
+            "1 Dec 1977",
+            "1 Oct 1978",
+            "1 Oct 1979",
+            "21 Nov 1981",
+            "1 Oct 1982",
+            "18 Dec 1982",
+            "11 Nov 1983",
+            "1 Oct 1984",
+            "4 Oct 1984",
+            "17 Oct 1986",
+            "19 Dec 1987",
+            "6 Oct 1990",
+            "14 Nov 1995",
+            "16 Dec 1995",
+            "1 Oct 2013",
+            "20 Jan 2018",
+            "22 Dec 2018",
+            "1 Oct 2025",
+            "31 Jan 2026",
+            "14 Feb 2026"
+          ]
         },
         "color": {
           "legend": true,
@@ -140,7 +170,7 @@
           {
             "type": "barX",
             "x": "full_days",
-            "y": "start_date",
+            "y": "began",
             "fill": "scope"
           }
         ]
